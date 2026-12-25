@@ -1,0 +1,16 @@
+DASHBOARD ACTIVATION
+
+Offline replay (no hardware or Python required)
+Open dashboard.html in Chrome or Edge. Select a recorded example, then use Play or Show full run. The replay uses stored ONNX scores, not fresh browser inference.
+
+Live dashboard (Windows)
+1. Download or clone the repository, then open Command Prompt in its root folder.
+2. Install Python, then run: python -m pip install -r requirements.txt
+3. Connect the ADXL345 to the ESP32: 3V3, GND, SDA=GPIO21, SCL=GPIO22.
+Open adxl345_live_stream.ino in Arduino IDE with the ESP32 board package installed. Select the ESP32 board and its COM port, then upload the sketch. Close Serial Monitor before starting the dashboard.
+4. Run: python dashboard_server.py --data-dir . --port COM10 --baud 921600
+COM10 is an example. In Device Manager, check Ports (COM & LPT) for the ESP32, then use its COM number.
+5. Open http://127.0.0.1:5050 in Chrome or Edge.
+6. In the dashboard, select Start live & record to begin.
+Stop the server with Ctrl+C when finished.
+Live firmware compatibility was reviewed from source; it has not been tested with hardware here.

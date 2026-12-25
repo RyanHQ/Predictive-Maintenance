@@ -1,0 +1,6 @@
+onnxruntime>=1.21
+numpy
+pandas
+joblib
+scikit-learn
+pyserial
