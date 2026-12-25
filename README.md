@@ -6,6 +6,18 @@ This research develops a vibration-based condition monitoring framework using a 
 
 The framework integrates sensor acquisition, statistical feature extraction, deep learning inference and a configurable monitoring dashboard.
 
+## Setup and Dashboard
+
+**Offline replay.** Download or clone the repository and open `dashboard.html` in Chrome or Edge. Select a recorded example, then use Play or Show full run. No hardware or Python is required; replay uses stored ONNX scores rather than fresh browser inference.
+
+**Live dashboard (Windows).** Open Command Prompt in the repository root. Install Python and the dependencies with `python -m pip install -r requirements.txt`.
+
+Connect the ADXL345 to the ESP32: 3V3, GND, SDA to GPIO21 and SCL to GPIO22. In Arduino IDE, install the ESP32 board package, select the board and its COM port, and upload `adxl345_live_stream.ino`. Close Serial Monitor.
+
+Find the ESP32 port under Ports (COM & LPT) in Device Manager. Run `python dashboard_server.py --data-dir . --port COM10 --baud 921600`, replacing COM10 with that port. Open `http://127.0.0.1:5050` in Chrome or Edge and select Start Live & record. Stop the server with Ctrl+C when finished.
+
+Live ESP32–ONNX integration remains unverified. See [DASHBOARD_ACTIVATION.txt](DASHBOARD_ACTIVATION.txt) for the activation instructions and hardware verification notes.
+
 ## System Architecture
 
 ```mermaid
