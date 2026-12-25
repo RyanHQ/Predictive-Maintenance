@@ -13,4 +13,9 @@ COM10 is an example. In Device Manager, check Ports (COM & LPT) for the ESP32, t
 5. Open http://127.0.0.1:5050 in Chrome or Edge.
 6. In the dashboard, select Start live & record to begin.
 Stop the server with Ctrl+C when finished.
-Live firmware compatibility was reviewed from source; it has not been tested with hardware here.
+HARDWARE VERIFICATION
+Live hardware testing was conducted using a QB60 centrifugal pump, ADXL345 accelerometer and ESP32-based serial acquisition. Vibration recordings were collected under normal, mild and stronger discharge-restriction conditions. Live acquisition and Keras-based monitoring were tested.
+
+ONNX Runtime was evaluated offline against archived Keras-derived decisions. Successful end-to-end live ESP32-ONNX integration and independent cross-day validation remain unconfirmed. The live firmware compatibility in this package was reviewed from source rather than independently tested with hardware here.
+
+The results demonstrate preliminary condition monitoring, not validated mechanical fault diagnosis or equipment failure prediction. See README.md for the results and limitations.
